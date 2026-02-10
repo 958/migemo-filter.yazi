@@ -8,15 +8,14 @@ This plugin calls `cmigemo` to generate regular expressions from Japanese input 
 
 ## Installation
 
-You can also install plugins from the central repository with `ya` when available:
-
+You can install plugins from the central repository using `ya`:
 ```sh
 ya pkg add 958/migemo-filter
 ```
 
 ## Usage
 
-Add a keybinding to your `~/.config/yazi/keymap.toml` to open the plugin prompt. Example (bind to `m`):
+Add a keybinding to your `~/.config/yazi/keymap.toml` to open the **filter** prompt. Example (bind to `m`):
 
 ```toml
 [[mgr.prepend_keymap]]
@@ -24,8 +23,16 @@ on   = "m"
 run  = "plugin migemo-filter"
 desc = "Migemo filter prompt"
 ```
+Press the assigned key to open the prompt, type Japanese text, and the plugin will call `cmigemo` to produce a regular expression and emit it to Yazi's **filter**.
 
-Press the assigned key to open the prompt, type Japanese text, and the plugin will call `cmigemo` to produce a regular expression and emit it to Yazi's filter.
+Add a keybinding to your `~/.config/yazi/keymap.toml` to open the **find** prompt. Example (bind to `_`):
+```toml
+[[mgr.prepend_keymap]]
+on   = "_"
+run  = "plugin migemo-filter 'find_do \"Migemo find:\"'"
+desc = "Migemo find prompt"
+```
+Press the assigned key to open the prompt, type Japanese text, and the plugin will call `cmigemo` to produce a regular expression and emit it to Yazi's **find**.
 
 ## Options
 

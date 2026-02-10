@@ -19,17 +19,20 @@ local function setup(state, opts)
     migemo.setup(state, opts)
 end
 
-local function prompt()
+local function prompt(title)
     return ya.input {
-        title = "Migemo filter:",
+        title = title,
         pos = { "top-center", y = 2, w = 50 },
         realtime = true,
         debounce = 0.01
     }
 end
 
-local function entry()
-    local input = prompt()
+local function entry(_, job)
+    ya.dbg(job)
+    local emit = job.args[1] or 'filter_do'
+    local title = job.args[2] or "Migemo filter:"
+    local input = prompt(title)
 
     while true do
         local value, event = input:recv()
@@ -39,8 +42,7 @@ local function entry()
         end
 
         local re = migemo.make_regex(value or '')
-        ya.emit("filter_do", { re, smart = true })
-        --ya.emit("find_do", { re, smart = true })
+        ya.emit(emit, { re, smart = true })
         if event == 1 then
             break
         end
